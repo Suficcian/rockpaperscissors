@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+
     <title>Document</title>
 </head>
 <body>
@@ -13,30 +15,87 @@
         let compScore = 0;
         
         function getCompChoice(){
+           let compChoice;
             let n = Math.random();
             if(n<=0.33){
-                compChoice = "Rock";
+                 compChoice = "Rock";
             }
             else if(n<=0.66){
-                compChoice = "Paper";
+                 compChoice = "Paper";
             }
 
-            else if (n<=1){
-                compChoice = "Scissors";
+            else {
+                 compChoice = "Scissors";
             }
+            return compChoice;
 
         }
 
-        let playerChoice = prompt("Choose Rock Paper or scissors: ");
+        
 
-        function caps(playerChoice){
-            return playerChoice(0).toUpperCase() + playerChoice.substring(1, playerChoice.length).toLowerCase();
-
+        function getPlayerChoice(){
+            let rawChoice= prompt("Choose Rock Paper or Scissors: ");
+            return rawChoice.charAt(0).toUpperCase() + rawChoice.substring(1).toLowerCase();
         }
        
         function playRound(playerChoice, compChoice){
+            if(compChoice===playerChoice){
+                console.log("it's a tie! ");
+            }
+            else if(compChoice==="Scissors"&&playerChoice==="Paper"){
+                console.log("You lose!");
+                compScore++;
+
+            }
+            else if(compChoice==="Scissors"&&playerChoice==="Rock"){
+                console.log("You Win!");
+                humanScore++;
+
+            }
+            else if(compChoice==="Paper"&&playerChoice==="Rock"){
+                console.log("You lose!");
+                compScore++;
+
+            }
+            else if(compChoice==="Paper"&&playerChoice==="Scissors"){
+                console.log("You Win!");
+                humanScore++;
+
+            }
+            else if(compChoice==="Rock"&&playerChoice==="Paper"){
+                console.log("You Win!");
+                humanScore++;
+
+            }
+            else if(compChoice==="Rock"&&playerChoice==="Scissors"){
+                console.log("You lose!");
+                compScore++;
+
+            }
+            else{
+                console.log("some went wrong")
+            }
+        }
+
+        function playGame(){
+            let i = 0;
+            let round = 1;
+            while(i<5){
+                let playerChoice =  getPlayerChoice();
+                let compChoice =  getCompChoice();
+                console.log("Current Game Number # "+round+" ");
+                playRound(playerChoice, compChoice);
+                i++;
+                round++;
+                
+                
+
+            }
+            console.log("final scores are: "+"\n"+"Computer: "+ compScore+"\n"+"Your Score: "+humanScore);
 
         }
+
+        playGame();
 
 
 
